@@ -204,7 +204,22 @@ public class PortalGun : MonoBehaviour
     private GameObject CreatePortal(Vector3 position, Vector3 normal, Material material)
     {
         GameObject portal = Instantiate(portalPrefab, position, Quaternion.LookRotation(-normal));
-        portal.GetComponent<MeshRenderer>().material = material;
+        var portalRenderer = portal.GetComponent<MeshRenderer>();
+        if (portalRenderer != null && material != null)
+            portalRenderer.material = material;
+
+        if (material != null)
+        {
+            var portalColor = material.HasProperty(BaseColorId)
+                ? material.GetColor(BaseColorId)
+                : material.color;
+            foreach (var particles in portal.GetComponentsInChildren<ParticleSystem>())
+            {
+                var main = particles.main;
+                main.startColor = portalColor;
+            }
+        }
+
         portal.GetComponent<Portal>().exitDirection = normal;
     
         return portal;
