@@ -1,2 +1,14 @@
 fileFormatVersion: 2
 guid: e31f0a9ebf5c27248b0b1c772dd77c5d
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - portalPrefab: {fileID: 8587801057349358313, guid: 9f8762d60c444644ba940b58d43ddc67, type: 3}
+  - blueMaterial: {fileID: 2100000, guid: 691e3bdf6f69f2c4181e9676a2ab8d69, type: 2}
+  - orangeMaterial: {fileID: 2100000, guid: 0b5a576c219084544b5d0aeb73e18729, type: 2}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
